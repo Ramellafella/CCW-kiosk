@@ -90,6 +90,10 @@ const forms = {
             {
                 label: "I'd like to receive church news and updates",
                 name: "updates"
+            },
+            {
+                label: "I'd like to join a small group",
+                name: "smallGroups"
             }
         ]
     },
