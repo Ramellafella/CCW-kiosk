@@ -52,11 +52,13 @@ body {
     justify-content: center;
     gap: 24px;
     padding: 32px;
-    background: var(--bg);
+    background: var(--accent);
     color: var(--ink);
     text-align: center;
     cursor: pointer;
     transition: opacity 1500ms ease;
+    pointer-events: auto;
+    touch-action: none;
 }
 
 .attract-screen.is-leaving {

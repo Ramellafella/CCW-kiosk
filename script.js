@@ -50,7 +50,11 @@ function dismissAttractScreen() {
     }, 700);
 }
 
-attractScreen?.addEventListener("pointerdown", dismissAttractScreen);
+attractScreen?.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dismissAttractScreen()
+});
 
 attractScreen?.addEventListener('keydown', event => {
     if (event.key === "Enter" || event.key === " ") {
