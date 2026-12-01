@@ -165,6 +165,41 @@ header {
     margin-top: 2px;
 }
 
+.language-selector {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 16px 0;
+}
+
+.language-selector button {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.language-selector button.active {
+    background: #eaf7f9;
+    border: 2px solid var(--accent);
+}
+
+.language-selector button:hover {
+    background: #eaf7f9;
+}
+
+.language-selector button:disabled {
+    opacity: .5;
+    filter: grayscale();
+    cursor: not-allowed;
+    background: #eeeeee;
+    border-color: #dddddd;
+}
+
 main {
     margin-top: clamp(-80px, -5vh, -30px);
     flex: 1;

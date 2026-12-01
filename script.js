@@ -70,6 +70,26 @@ document.addEventListener("click", event => {
     }
 }, true);
 
+
+//LANGUAGE SELECTOR
+const languageButtons = document.querySelectorAll(".language-selector button");
+
+let currentLanguage = "en";
+
+languageButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        currentLanguage = button.dataset.language;
+
+        languageButtons.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        console.log("Selected language:", currentLanguage);
+    });
+});
+
 //FORM DEFINITIONS
 const forms = {
     connect: {
