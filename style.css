@@ -146,8 +146,8 @@ header {
 
 .brand-logo {
     display: block;
-    width: 58px;
-    height: 58px;
+    width: 116px;
+    height: 116px;
     object-fit: contain;
     flex: 0 0 auto;
 }
@@ -166,6 +166,7 @@ header {
 }
 
 main {
+    margin-top: -80px;
     flex: 1;
     display: flex;
     align-items: center;
