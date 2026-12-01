@@ -1,7 +1,63 @@
 const overlay = document.getElementById("overlay");
 const modal = document.getElementById("modal");
+const attractScreen = document.getElementById("attract-screen");
+const attractLogo = document.getElementById("attract-logo");
+const headerLogo = document.querySelector(".brand-logo");
 const KIOSK_ENDPOINT = "https://script.google.com/macros/s/AKfycbx7LUmxS-GvER-PMvedJzx8-x9p_5vOAo3gxpnhTO3_AColU77e6Phm-GV74aX577bo3w/exec";
 const STEWARDSHIP_URL = "https://account.stewardship.org.uk/gift/start/20424526";
+
+//ATTRACT SCREEN
+function showAttractScreen() {
+    if (!attractScreen) return;
+
+    attractAnimation?.cancel();
+
+    attractScreen.hidden = false;
+    attractScreen.classList.remove("is-leaving");
+    if (attractLogo) {
+        attractLogo.style.animation = "";
+    }
+}
+
+function dismissAttractScreen() {
+    if (!attractScreen || attractScreen.hidden) return;
+
+    if (attractLogo && headerLogo) {
+        attractLogo.animation = "none";
+        void attractLogo.offsetWidth;
+
+        const start = attractLogo.getBoundingClientRect();
+        const end = headerLogo.getBoundingClientRect();
+        const dx = end.left + end.width / 2 - (start.left + start.width / 2);
+        const dy = end.top + end.height / 2 - (start.top + start.height / 2);
+        const scale = end.width / start.width;
+
+        attractLogo.animate([
+            { transform: `translate(0px, 0px) scale(1)` },
+            { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }],
+            { 
+              duration: 1200,
+              easing: "cubic-bezier(.2,.8,.2,1)",
+              fill: "forwards"
+            }
+        );
+    }
+
+    attractScreen.classList.add("is-leaving");
+
+    window.setTimeout(() => {
+        attractScreen.hidden = true;
+    }, 700);
+}
+
+attractScreen?.addEventListener("pointerdown", dismissAttractScreen);
+
+attractScreen?.addEventListener('keydown', event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        dismissAttractScreen();
+    }
+});
 
 //FORM DEFINITIONS
 const forms = {
@@ -648,7 +704,11 @@ function removeIdlePrompt() {
 function returnToWelcome(){
     removeIdlePrompt();
     clearUnfinishedForm();
-    closeModal();
+
+    const overlay = document.getElementById("overlay");
+    if (overlay) overlay.classList.remove("open");
+
+    showAttractScreen();
 }
 
 function showIdlePrompt() {
@@ -734,13 +794,19 @@ function showIdlePrompt() {
 }
 
 function resetIdleTimer() {
-    clearTimeout(idleTimer);
+    window.clearTimeout(idleTimer);
 
-    if (document.getElementById("idle-presence-prompt")) {
-        return;
-    }
+    if (document.getElementById("idle-presence-prompt")) return;
 
-    idleTimer = setTimeout(showIdlePrompt, IDLE_TIMEOUT_MS);
+    idleTimer = window.setTimeout(() => {
+        const overlay = document.getElementById("overlay");
+
+        if (overlay && overlay.classList.contains("open")) {
+            showIdlePrompt();
+        } else {
+            showAttractScreen()
+        }
+    }, IDLE_TIMEOUT_MS);
 }
 
 ["pointerdown", "keydown", "input", "change"].forEach(eventName => {
