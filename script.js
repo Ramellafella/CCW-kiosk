@@ -23,7 +23,7 @@ function dismissAttractScreen() {
     if (!attractScreen || attractScreen.hidden) return;
 
     if (attractLogo && headerLogo) {
-        attractLogo.animation = "none";
+        attractLogo.style.animation = "none";
         void attractLogo.offsetWidth;
 
         const start = attractLogo.getBoundingClientRect();
@@ -47,7 +47,7 @@ function dismissAttractScreen() {
 
     window.setTimeout(() => {
         attractScreen.hidden = true;
-    }, 700);
+    }, 1200);
 }
 
 attractScreen?.addEventListener("pointerdown", event => {
@@ -62,6 +62,13 @@ attractScreen?.addEventListener('keydown', event => {
         dismissAttractScreen();
     }
 });
+
+document.addEventListener("click", event => {
+    if (attractScreen && !attractScreen.hidden) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
+}, true);
 
 //FORM DEFINITIONS
 const forms = {

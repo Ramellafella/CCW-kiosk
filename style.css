@@ -52,22 +52,27 @@ body {
     justify-content: center;
     gap: 24px;
     padding: 32px;
-    background: var(--accent);
+    background: linear-gradient(135deg, #eaf7f9 0%, #ffffff 35%, #b8e3e9 65%, var(--accent) 100%);
+    background-size: 200% 200%;
+    animation: gradient-pan 20s ease-in-out infinite alternate;
     color: var(--ink);
     text-align: center;
     cursor: pointer;
-    transition: opacity 1500ms ease;
+    transition: opacity 1200ms ease;
     pointer-events: auto;
     touch-action: none;
 }
 
 .attract-screen.is-leaving {
     opacity: 0;
-    pointer-events: none;
+}
+
+.attract-screen[hidden] {
+    display: none !important;
 }
 
 .attract-logo {
-    width: clamp(110px, 20vw, 180px);
+    width: clamp(150px, 23vw, 260px);
     height: auto;
     object-fit: contain;
     animation: attract-breathe 3s ease-in-out infinite;
@@ -76,14 +81,23 @@ body {
 
 .attract-title {
     margin: 0;
+    font-family: "Futura Md Bold", sans-serif;
     font-size: clamp(36px, 6vw, 68px);
     line-height: 1.1;
+    color: var(--ink);
 }
 
 .attract-hint {
     margin: 0;
     color: var(--muted);
     font-size: 18px;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+@keyframes gradient-pan {
+    0%, 100% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
 }
 
 @keyframes attract-breathe {
@@ -97,6 +111,7 @@ body {
     }
 
     .attract-screen {
+        animation: none;
         transition: none;
     }
 }
