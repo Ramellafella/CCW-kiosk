@@ -268,6 +268,7 @@ function renderFormFields(form) {
     return html;
 }
 
+//FILTER MOBILE INPUTS
 function setupMobileInputFiltering(formElement) {
     const mobileInputs = formElement.querySelectorAll('input[type="tel"]');
 
@@ -279,6 +280,28 @@ function setupMobileInputFiltering(formElement) {
             input.value = cleaned;
         });
     });
+}
+
+//WHATSAPP QR CODE
+function showWhatsAppQR() {
+    modal.innerHTML = `
+        <div class="modal-head">
+            <div>
+                <h2>Join Our WhatsApp Community</h2>
+                <p class="intro">Scan the QR code with your phone's camera to join our community.</p>
+            </div>
+
+            <button type="button" class="close" aria-label="Close">X</button>
+        </div>
+
+        <div class="whatsapp-qr">
+            <img src="images/whatsapp-QR.png" alt="Scannable QR code to join CCW's WhatsApp Community">
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn secondary" onclick="openForm('events')">Back to Get Involved</button>
+        </div>
+    `;
 }
 
 //OPEN FORMS
@@ -323,6 +346,10 @@ function openForm(type) {
                     <b>Sunday Service</b><br>
                     <small>Every Sunday at 10.45 | 10.15 Refreshments</small>
                 </div>
+                <button type="button" class="whatsapp-choice" id="whatsapp-qr-button">
+                    <b>Join Our WhatsApp Community</b><br>
+                    <small>Scan the QR code to join our community.</small>
+                </button>
                 <div class="choice">
                     <b>Teams</b><br>
                     <small>Various options listed</small>
@@ -341,6 +368,8 @@ function openForm(type) {
                 <button class="btn primary" onclick="closeModal()">Back to Welcome</button>
             </div>
         `;
+        modal.querySelector('#whatsapp-qr-button').addEventListener("click", showWhatsAppQR)
+
         overlay.classList.add("open");
         return;
     }
