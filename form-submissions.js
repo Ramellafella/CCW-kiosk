@@ -1,5 +1,5 @@
 //CONFIG
-const KIOSK_ENDPOINT = "https://script.google.com/macros/s/AKfycbxca_U4yinqK3vXUpA7WOEJhDSKaWmS9MdJt4VcvrX0vhB0-rlOuYo1KRk0dKozk-NXbA/exec";
+const KIOSK_ENDPOINT = "https://script.google.com/macros/s/AKfycbwseaiRWPDsjd0JO8lgKl7m6kkvzBvtLEgxemHYUUqdLoL_RBR746nts_MPO_9P80_T/exec";
 
 //SUBMISSION HANDLER
 async function handleFormSubmit(event) {
