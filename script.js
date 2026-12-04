@@ -215,6 +215,7 @@ function renderFormFields(form) {
 
     for (const field of form.fields) {
         let label, name, inputType, required, autocomplete;
+        let pattern, maxlength, inputmode, title;
 
         if (Array.isArray(field)) {
                 [label, name, inputType, required] = field;
@@ -225,6 +226,10 @@ function renderFormFields(form) {
                 inputType = field.type;
                 required = field.required;
                 autocomplete = field.autocomplete || "";
+                pattern = field.pattern || "";
+                maxlength = field.maxlength || "";
+                inputmode = field.inputmode || "";
+                title = field.title || "";
         }
 
         html += `
@@ -235,6 +240,10 @@ function renderFormFields(form) {
                     type="${inputType}" 
                     ${required ? "required" : ""}
                     ${autocomplete ? `autocomplete="${autocomplete}"`:""}
+                    ${pattern ? `pattern="${pattern}"` : ""}
+                    ${maxlength ? `maxlength="${maxlength}"` : ""}
+                    ${inputmode ? `inputmode="${inputmode}"` : ""}
+                    ${title ? `title="${title}"` : ""}
                 >
             </label>
         `;
@@ -257,6 +266,19 @@ function renderFormFields(form) {
         `;
     }
     return html;
+}
+
+function setupMobileInputFiltering(formElement) {
+    const mobileInputs = formElement.querySelectorAll('input[type="tel"]');
+
+    mobileInputs.forEach(input => {
+        input.addEventListener("input", () => {
+            let cleaned = input.value.replace(/[^\d+ .-]/g, "");
+            cleaned = cleaned.replace(/(?!^)\+/g, "");
+
+            input.value = cleaned;
+        });
+    });
 }
 
 //OPEN FORMS
@@ -401,6 +423,8 @@ function openForm(type) {
 
         modal.innerHTML = html;
         modal.dataset.formType = type;
+
+        setupMobileInputFiltering(modal);
 
         if (type === "registration") {
             initialiseChildrenForm();

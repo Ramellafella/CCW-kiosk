@@ -29,8 +29,12 @@ const forms = {
                 name: "mobile",
                 type: "tel",
                 required: true,
-                autocomplete: "tel"
-            },
+                autocomplete: "tel",
+                inputmode: "tel",
+                pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
+                maxlength: 25,
+                title: "Please enter a valid phone number"
+            }
         ],
         textarea: {
             label: "Is there anything you'd like us to know? (Optional)",
@@ -45,8 +49,17 @@ const forms = {
             ["First name*", "first", "text", true],
             ["Last name*", "last", "text", true],
             ["Email*", "email", "email", true],
-            ["Mobile", "mobile", "tel", false],
-            
+            {
+                label: "Mobile",
+                name: "mobile",
+                type: "tel",
+                required: false,
+                autocomplete: "tel",
+                inputmode: "tel",
+                pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
+                maxlength: 25,
+                title: "Please enter a valid phone number"
+            }
         ], 
         checkboxes: [
             {
@@ -71,7 +84,17 @@ const forms = {
             ["First name*", "first", "text", true],
             ["Last name*", "last", "text", true],
             ["Email*", "email", "email", true],
-            ["Mobile", "mobile", "tel", false]
+            {
+                label: "Mobile",
+                name: "mobile",
+                type: "tel",
+                required: false,
+                autocomplete: "tel",
+                inputmode: "tel",
+                pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
+                maxlength: 25,
+                title: "Please enter a valid phone number"
+            }
         ],
         choices: [
             {
@@ -116,7 +139,17 @@ const forms = {
             ["First name*", "guardianFirst", "text", true],
             ["Last name*", "guardianLast", "text", true],
             ["Email*", "guardianEmail", "email", true],
-            ["Mobile*", "guardianMobile", "tel", true],
+            {
+                label: "Mobile*",
+                name: "guardianMobile",
+                type: "tel",
+                required: true,
+                autocomplete: "tel",
+                inputmode: "tel",
+                pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
+                maxlength: 25,
+                title: "Please enter a valid phone number"
+            },
         ], 
         checkboxes: [
             {
