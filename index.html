@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>Central Church Warrington</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <div class="app">
         <div class="shell">
@@ -17,35 +15,34 @@
                 </div>
                 <div class="language-selector">
                     <button type="button" data-language="en" aria-label="English" class="active">🇬🇧</button>
-                    <button type="button" data-language="zh-HK" aria-label="Cantonese" disabled>🇭🇰</button>
-                    <button type="button" data-language="fa" aria-label="Farsi" disabled>🇮🇷</button>
+                    <button type="button" data-language="zh-HK" aria-label="Cantonese">🇭🇰</button>
+                    <button type="button" data-language="fa" aria-label="Farsi">🇮🇷</button>
                  </div>
             </header>
-            
             <main>
                 <section class="hero">
-                    <h1>How can we help?</h1>
+                    <h1 data-i18n="home.title">How can we help?</h1>
                     <div class="grid">
                         <button class="tile" data-form="christianityExplored">
                             <div class="icon"><img class="ce-icon" src="images/christianity-explored.png" alt=""></div>
-                            <h2>Christianity Explored</h2>
-                            <p>A chance to talk about what Jesus said and did, and ask any questions you might have!</p></button>
+                            <h2 data-i18n="home.tiles.christianityExplored.title">Christianity Explored</h2>
+                            <p data-i18n="home.tiles.christianityExplored.description">A chance to talk about what Jesus said and did, and ask any questions you might have!</p></button>
                         <button class="tile" data-form="connect">
                             <div class="icon"><img src="images/new.png" alt=""></div>
-                            <h2>Connect</h2>
-                            <p>Get connected with life at CCW!</p></button>
+                            <h2 data-i18n="home.tiles.connect.title">Connect</h2>
+                            <p data-i18n="home.tiles.connect.description">Get connected with life at CCW!</p></button>
                         <button class="tile" data-form="events">
                             <div class="icon"><img src="images/calendar.svg" alt=""></div>
-                            <h2>Get Involved</h2>
-                            <p>Learn more about what's on during the week.</p></button>
+                            <h2 data-i18n="home.tiles.events.title">Get Involved</h2>
+                            <p data-i18n="home.tiles.events.description">Learn more about what's on during the week.</p></button>
                         <button class="tile" data-form="registration">
                             <div class="icon"><img src="images/children.png" alt=""></div>
-                            <h2>Sunday Club Registration</h2>
-                            <p>Resgister your child for Sunday Club.</p></button>
+                            <h2 data-i18n="home.tiles.registration.title">Sunday Club Registration</h2>
+                            <p data-i18n="home.tiles.registration.description">Register your child for Sunday Club.</p></button>
                         <button class="tile" data-form="give">
                             <div class="icon"><img src="images/give.svg" alt=""></div>
-                            <h2>Give</h2>
-                            <p>Make a one-time gift or set up regular giving securely.</p></button>
+                            <h2 data-i18n="home.tiles.give.title">Give</h2>
+                            <p data-i18n="home.tiles.give.description">Make a one-time gift or set up regular giving securely.</p></button>
                     </div>
                 </section>
             </main>
@@ -61,6 +58,7 @@
         <h1 class="attract-title">Welcome to Central Church Warrington</h1>
         <p class="attract-hint">Tap anywhere to begin</p>
     </div>
+    <script src="vendor/18next.min.js"></script>
     <script src="forms.js"></script>
     <script src="form-submissions.js"></script>
     <script src="script.js"></script>

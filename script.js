@@ -1,3 +1,39 @@
+let currentLanguage = "en";
+
+async function initializeI18n() {
+    const languages = ["en", "zh-HK", "fa"];
+    const resources = {};
+
+    for (const language of languages) {
+        const response = await fetch(`./locales/${language}/translation.json`);
+
+        if (!response.ok) {
+            throw new Error(`Could not load ${language} translations`);
+        }
+
+        resources[language] = {
+            translation: await response.json()
+        };
+    }
+
+    await i18next.init({
+        lng: currentLanguage,
+        fallbackLng: "en",
+        resources
+    });
+
+    updatePageTranslations();
+    console.log("i18next initialised:", currentLanguage);
+ }
+
+ function updatePageTranslations() {
+    document.querySelectorAll("[data-i18n").forEach(element => {
+        element.textContent = i18next.t(element.dataset.i18n);
+    });
+ }
+
+ initializeI18n().catch(console.error);
+
 const overlay = document.getElementById("overlay");
 const modal = document.getElementById("modal");
 const attractScreen = document.getElementById("attract-screen");
@@ -73,11 +109,11 @@ document.addEventListener("click", event => {
 //LANGUAGE SELECTOR
 const languageButtons = document.querySelectorAll(".language-selector button");
 
-let currentLanguage = "en";
-
 languageButtons.forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
         currentLanguage = button.dataset.language;
+
+        await i18next.changeLanguage(currentLanguage);
 
         languageButtons.forEach(button => {
             button.classList.remove("active");
@@ -85,7 +121,7 @@ languageButtons.forEach(button => {
 
         button.classList.add("active");
 
-        console.log("Selected language:", currentLanguage);
+        updatePageTranslations();
     });
 });
 
@@ -351,7 +387,7 @@ function openForm(type) {
                     <small>Scan the QR code to join our community.</small>
                 </button>
                 <div class="choice">
-                    <b>Teams</b><br>
+                    <b>Small Groups</b><br>
                     <small>Various options listed</small>
                 </div>
                 <div class="choice">

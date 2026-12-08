@@ -1,0 +1,27 @@
+{
+    "home": {
+        "title": "How can we help?",
+        "tiles": {
+            "christianityExplored": {
+                "title": "Christianity Explored",
+                "description": "A chance to talk about what Jesus said and didm and ask any questions you might have!"
+            },
+            "connect": {
+                "title": "Connect",
+                "description": "Get connected with CCW!"
+            },
+            "events": {
+                "title": "Get Involved",
+                "description": "Learn more about what's on during the week."
+            },
+            "registration": {
+                "title": "Sunday Club Registration",
+                "description": "Register your child for Sunday Club."
+            },
+            "give": {
+                "title": "Give",
+                "description": "Make a one-time gift or set up regular giving securely."
+            }
+        }
+    }
+}

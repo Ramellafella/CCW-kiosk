@@ -1,0 +1,27 @@
+{
+    "home": {
+        "title": "我哋可以點樣幫到你？",
+        "tiles": {
+            "christianityExplored": {
+                "title": "探索基督教信仰",
+                "description": "一個認識耶穌所講嘅說話同所做嘅事嘅機會，亦歡迎你提出任何問題！"
+            },
+            "connect": {
+                "title": "與我們聯繫",
+                "description": "認識中央教會嘅生活，一齊建立聯繫！"
+            },
+            "events": {
+                "title": "參與教會活動",
+                "description": "了解教會每星期舉行嘅活動。"
+            },
+            "registration": {
+                "title": "兒童主日學登記",
+                "description": "為你嘅孩子登記參加兒童主日學。"
+            },
+            "give": {
+                "title": "奉獻",
+                "description": "作一次性奉獻，或設定定期奉獻，安全又方便。"
+            }
+        }
+    }
+}
