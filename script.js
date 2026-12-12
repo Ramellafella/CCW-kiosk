@@ -619,7 +619,7 @@ function showIdlePrompt() {
             text-align: center;
             box-shadow: 0 12px 40px rgba(0,0,0,0.25);
         ">
-            <h2 id="idle-prompt-title">${i18nextt("idlePrompt.question")}</h2>
+            <h2 id="idle-prompt-title">${i18next.t("idlePrompt.question")}</h2>
             <div style="
                 display: flex;
                 gap: 12px;
