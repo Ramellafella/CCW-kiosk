@@ -23,5 +23,99 @@
                 "description": "یک هدیه مالی یک‌باره بدهید یا کمک‌های منظم خود را به‌صورت امن تنظیم کنید."
             }
         }
+    },
+    "forms": {
+        "christianityExplored": {
+            "title": "آشنایی با مسیحیت",
+            "intro": "برای شرکت، روزها و ساعت‌های مختلفی وجود دارد. اگر علاقه‌مند هستید، لطفاً اطلاعات تماس خود را وارد کنید تا با شما ارتباط بگیریم."
+        },
+        "connect": {
+            "title": "با ما در ارتباط باشید",
+            "intro": "چه به‌تازگی با CCW آشنا شده باشید و چه بخواهید از اخبار کلیسا باخبر بمانید، خوشحال می‌شویم از شما بشنویم."
+        },
+        "serve": {
+            "title": "خدمت در کلیسا",
+            "intro": "به ما بگویید به چه زمینه‌هایی علاقه‌مند هستید. سپس برای هماهنگی بیشتر با شما تماس می‌گیریم."
+        },
+        "registration": {
+            "title": "ثبت‌نام کلاس کودکان یکشنبه",
+            "intro": "اگر فرزندتان برای اولین بار در کلاس شرکت می‌کند، لطفاً این فرم را تکمیل کنید تا تیم کلاس کودکان یکشنبه برای استقبال از او آماده باشد."
+        }
+    },
+    "registration": {
+        "parentGuardian": "والد / سرپرست",
+        "children": "اطلاعات فرزندان",
+        "addChild": "+ افزودن فرزند دیگر"
+    },
+    "childForm": {
+        "child": "فرزند {{number}}",
+        "dateOfBirth": "تاریخ تولد*",
+        "schoolYear": "پایه تحصیلی*",
+        "selectSchoolYear": "پایه تحصیلی را انتخاب کنید",
+        "schoolYears": {
+            "notInSchool": "هنوز به مدرسه نرفته است",
+            "reception": "پیش‌دبستانی (Reception)",
+            "year1": "پایه اول",
+            "year2": "پایه دوم",
+            "year3": "پایه سوم",
+            "year4": "پایه چهارم",
+            "year5": "پایه پنجم",
+            "year6Plus": "پایه ششم یا بالاتر"
+        },
+        "additionalInfo": "آلرژی‌ها یا اطلاعات پزشکی مرتبط",
+        "permPhoto": "اجازه عکاسی و فیلم‌برداری*",
+        "photoDescription": "آیا اجازه می‌دهید از فرزندتان عکس یا فیلم گرفته شود؟ ممکن است از این تصاویر در تبلیغات و اطلاع‌رسانی کلیسا استفاده شود. نام فرزندتان محرمانه باقی خواهد ماند.",
+        "photoYes": "بله، اجازه می‌دهم",
+        "photoNo": "خیر، اجازه نمی‌دهم",
+        "removeChild": "حذف فرزند",
+        "maxChildren": "حداکثر امکان ثبت‌نام ۱۰ فرزند وجود دارد"
+    },
+    "fields": {
+        "firstName": "نام*",
+        "lastName": "نام خانوادگی*",
+        "email": "ایمیل*",
+        "mobileRequired": "شماره تلفن همراه*",
+        "mobileOptional": "شماره تلفن همراه",
+        "notes": "آیا مورد دیگری هست که بخواهید به ما اطلاع دهید؟ (اختیاری)"
+    },
+    "validation": {
+        "mobile": "لطفاً یک شماره تلفن معتبر وارد کنید"
+    },
+    "checkboxes": {
+        "newHere": "من به‌تازگی با CCW آشنا شده‌ام",
+        "updates": "مایلم اخبار و اطلاعیه‌های کلیسا را دریافت کنم",
+        "smallGroups": "مایلم به یک گروه کوچک بپیوندم",
+        "permAttendance": "اجازه می‌دهم فرزندم در کلاس کودکان یکشنبه شرکت کند",
+        "permData": "اجازه می‌دهم اطلاعات مربوط به من و فرزندم مطابق با آنچه در اطلاعیه حفاظت از داده‌های CCW توضیح داده شده است، نگهداری و پردازش شود"
+    },
+    "serve": {
+        "kids": {
+            "title": "Kids",
+            "description": "Help our children explore faith in a safe and fun environment."
+        },
+        "music": {
+            "title": "Music",
+            "description": "Sing or play an instrument as part of our music team."
+        },
+        "welcome": {
+            "title": "Welcome",
+            "description": "Greet people and help visitors feel welcome."
+        },
+        "hospitality": {
+            "title": "Hospitality",
+            "description": "Help prepare refreshments and create a warm space to connect with one another."
+        },
+        "audio": {
+            "title": "Audio",
+            "description": "Help manage sound, microphones, and instruments during a service."
+        },
+        "visualMedia": {
+            "title": "Cleaning",
+            "description": "Help clean the building during the week to keep our building usable."
+        },
+        "somethingElse": {
+            "title": "Something Else",
+            "description": "Have another idea? Tell us how you would love to help."
+        }
     }
 }

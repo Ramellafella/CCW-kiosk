@@ -23,5 +23,103 @@
                 "description": "Make a one-time gift or set up regular giving securely."
             }
         }
+    },
+    "forms": {
+        "christianityExplored": {
+            "title": "Christianity Explored",
+            "intro": "There are different options for different times. To express interest, please give us your details, and we'll be in touch."
+        },
+        "connect": {
+            "title": "Connect With Us",
+            "intro": "Whether you're new to CCW or want to keep up with church news, we'd love to hear from you."
+        },
+        "serve": {
+            "title": "Serve",
+            "intro": "Tell us what interests you. We'll then follow up with you about it."
+        },
+        "registration": {
+            "title": "Sunday Club Registration",
+            "intro": "If your child is new, please complete this form so our Sunday Club teams can prepare to welcome your child."
+        }
+    },
+    "registration": {
+        "parentGuardian": "Parent / Guardian",
+        "children": "Children",
+        "addChild": "+ Add Another Child"
+    },
+    "childForm": {
+        "child": "Child {{number}}",
+        "dateOfBirth": "Date of Birth*",
+        "schoolYear": "School Year*",
+        "selectSchoolYear": "Select school year",
+        "schoolYears": {
+            "notInSchool": "Not yet in school",
+            "reception": "Reception",
+            "year1": "Year 1",
+            "year2": "Year 2",
+            "year3": "Year 3",
+            "year4": "Year 4",
+            "year5": "Year 5",
+            "year6Plus": "Year 6 or above"
+        },
+        "additionalInfo": "Allergies or relevant medical information",
+        "permPhoto": "Photo and video permission*",
+        "photoDescription": "Do you permit photos or videos of your child to be taken? These may be used in the church's publicity. Names will be kept anonymous.",
+        "photoYes": "Yes, I give permission",
+        "photoNo": "No, I do not give permission",
+        "removeChild": "Remove Child",
+        "maxChildren": "Maximum of 10 children reached"
+    },
+    "fields": {
+        "firstName": "First name*",
+        "lastName": "Last name*",
+        "email": "Email*",
+        "mobileRequired": "Mobile*",
+        "mobileOptional": "Mobile",
+        "notes": "Is there anything you'd like us to know? (Optional)"
+    },
+    "validation": {
+        "mobile": "Please enter a valid phone number"
+    },
+    "checkboxes": {
+        "newHere": "I'm new to CCW",
+        "updates": "I'd like to receive church news and updates",
+        "smallGroups": "I'd like to join a small group",
+        "permAttendance": "I give my permission for my child(ren) to attend Sunday Club",
+        "permData": "I give my permission for data about me and my child to be handled as outlined in CCW's Data Protection Notice"
+    },
+    "serve": {
+        "kids": {
+            "title": "Kids",
+            "description": "Help our children explore faith in a safe and fun environment."
+        },
+        "music": {
+            "title": "Music",
+            "description": "Sing or play an instrument as part of our music team."
+        },
+        "welcome": {
+            "title": "Welcome",
+            "description": "Greet people and help visitors feel welcome."
+        },
+        "hospitality": {
+            "title": "Hospitality",
+            "description": "Help prepare refreshments and create a warm space to connect with one another."
+        },
+        "audio": {
+            "title": "Audio",
+            "description": "Help manage sound, microphones, and instruments during a service."
+        },
+        "visualMedia": {
+            "title": "Visual Media",
+            "description": "Help manage screens and slides during a service."
+        },
+        "cleaning": {
+            "title": "Cleaning",
+            "description": "Help clean the building during the week to keep our building usable."
+        },
+        "somethingElse": {
+            "title": "Something Else",
+            "description": "Have another idea? Tell us how you would love to help."
+        }
     }
 }

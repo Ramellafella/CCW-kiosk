@@ -27,7 +27,7 @@ async function initializeI18n() {
  }
 
  function updatePageTranslations() {
-    document.querySelectorAll("[data-i18n").forEach(element => {
+    document.querySelectorAll("[data-i18n]").forEach(element => {
         element.textContent = i18next.t(element.dataset.i18n);
     });
  }
@@ -44,8 +44,6 @@ const STEWARDSHIP_URL = "https://account.stewardship.org.uk/gift/start/20424526"
 //ATTRACT SCREEN
 function showAttractScreen() {
     if (!attractScreen) return;
-
-    attractAnimation?.cancel();
 
     attractScreen.hidden = false;
     attractScreen.classList.remove("is-leaving");
@@ -132,56 +130,58 @@ function createChildSection(index) {
     section.dataset.childIndex = index;
 
     section.innerHTML = `
-        <legend>Child ${index + 1}</legend>
+        <legend>${i18next.t("childForm.child", { number: index + 1})}</legend>
 
         <label>
-            First Name*
+            ${i18next.t("fields.firstName")}
             <input type="text" name="children[${index}][firstName]" autocomplete="off" required>
         </label>
 
         <label>
-            Last Name*
+            ${i18next.t("fields.lastName")}
             <input type="text" name="children[${index}][lastName]" autocomplete="off" required>
         </label>
 
         <label>
-            Date of Birth*
+            ${i18next.t("childForm.dateOfBirth")}
             <input type="date" name="children[${index}][dateOfBirth]" autocomplete="off" required>
         </label>
 
         <label>
-            School Year*
+            ${i18next.t("childForm.schoolYear")}
             <select name="children[${index}][schoolYear]" required>
-                <option value="">Select school year</option>
-                <option value="Not yet in school">Not yet in school</option>
-                <option value="Reception">Reception</option>
-                <option value="Year 1">Year 1</option>
-                <option value="Year 2">Year 2</option>
-                <option value="Year 3">Year 3</option>
-                <option value="Year 4">Year 4</option>
-                <option value="Year 5">Year 5</option>
-                <option value="Year 6 or above">Year 6 or above</option>
+                <option value="">${i18next.t("childForm.selectSchoolYear")}</option>
+                <option value="Not yet in school">${i18next.t("childForm.schoolYears.notInSchool")}</option>
+                <option value="Reception">${i18next.t("childForm.schoolYears.reception")}</option>
+                <option value="Year 1">${i18next.t("childForm.schoolYears.year1")}</option>
+                <option value="Year 2">${i18next.t("childForm.schoolYears.year2")}</option>
+                <option value="Year 3">${i18next.t("childForm.schoolYears.year3")}</option>
+                <option value="Year 4">${i18next.t("childForm.schoolYears.year4")}</option>
+                <option value="Year 5">${i18next.t("childForm.schoolYears.year5")}</option>
+                <option value="Year 6 or above">${i18next.t("childForm.schoolYears.year6Plus")}</option>
             </select>
         </label>
 
         <label>
-            Allergies or relevant medical information
+            ${i18next.t("childForm.additionalInfo")}
             <textarea name="children[${index}][additionalInfo]" rows="3"></textarea>
         </label>
 
         <fieldset class="child-consent">
-            <legend>Photo and video permission*</legend>
-            <p class="description">Do you permit photos or videos of your children to be taken? These may be used in the chuch's publicity. Names will be kept anonymous.</p>
+            <legend>${i18next.t("childForm.permPhoto")}</legend>
+            <p class="description">${i18next.t("childForm.photoDescription")}</p>
             <label>
-                <input type="radio" name="children[${index}][photoConsent]" value="yes" required>Yes, I give permission
+                <input type="radio" name="children[${index}][photoConsent]" value="yes" required>
+                ${i18next.t("childForm.photoYes")}
             </label>
 
             <label>
-                <input type="radio" name="children[${index}][photoConsent]" value="no" required>No, I do not give permission
+                <input type="radio" name="children[${index}][photoConsent]" value="no" required>
+                ${i18next.t("childForm.photoNo")}
             </label>
         </fieldset>
 
-        <button type="button" class="btn secondary remove-child" style="margin: 10px 0px 10px 0px;"${index === 0 ? "hidden" : ""}>Remove Child</button>
+        <button type="button" class="btn secondary remove-child" style="margin: 10px 0px 10px 0px;"${index === 0 ? "hidden" : ""}>${i18next.t("childForm.removeChild")}</button>
     `;
     return section;
 }
@@ -209,7 +209,7 @@ function initialiseChildrenForm() {
         const sections = [...list.querySelectorAll(".child-section")];
 
         sections.forEach((section, index) => {
-            section.querySelector("legend").textContent = `Child ${index + 1}`;
+            section.querySelector("legend").textContent = i18next.t("childForm.child", {number: index + 1});
             section.querySelector(".remove-child").hidden = index === 0;
             section.dataset.childIndex = index;
             section.querySelectorAll("[name]").forEach(field => {
@@ -222,7 +222,7 @@ function initialiseChildrenForm() {
         });
 
         addButton.disabled = sections.length >= 10;
-        addButton.textContent = addButton.disabled ? "Maximum of 10 children reached" : "+ Add Another Child";
+        addButton.textContent = addButton.disabled ? i18next.t("childForm.maxChildren") : i18next.t("registration.addChild");
     }
 
     addButton.addEventListener("click", () => {
@@ -250,54 +250,30 @@ function renderFormFields(form) {
     let html = "";
 
     for (const field of form.fields) {
-        let label, name, inputType, required, autocomplete;
-        let pattern, maxlength, inputmode, title;
-
-        if (Array.isArray(field)) {
-                [label, name, inputType, required] = field;
-                autocomplete = inputType === "email" ? "email" : "";
-        } else {
-                label = field.label;
-                name = field.name;
-                inputType = field.type;
-                required = field.required;
-                autocomplete = field.autocomplete || "";
-                pattern = field.pattern || "";
-                maxlength = field.maxlength || "";
-                inputmode = field.inputmode || "";
-                title = field.title || "";
-        }
+        const label = i18next.t(field.labelKey);
 
         html += `
             <label>
                 ${label}
                 <input 
-                    name="${name}"
-                    type="${inputType}" 
-                    ${required ? "required" : ""}
-                    ${autocomplete ? `autocomplete="${autocomplete}"`:""}
-                    ${pattern ? `pattern="${pattern}"` : ""}
-                    ${maxlength ? `maxlength="${maxlength}"` : ""}
-                    ${inputmode ? `inputmode="${inputmode}"` : ""}
-                    ${title ? `title="${title}"` : ""}
+                    name="${field.name}"
+                    type="${field.type}" 
+                    ${field.required ? "required" : ""}
+                    ${field.autocomplete ? `autocomplete="${field.autocomplete}"`:""}
+                    ${field.pattern ? `pattern="${field.pattern}"` : ""}
+                    ${field.maxlength ? `maxlength="${field.maxlength}"` : ""}
+                    ${field.inputmode ? `inputmode="${field.inputmode}"` : ""}
+                    ${field.titleKey ? `title="${field.titleKey}"` : ""}
                 >
             </label>
         `;
     }
 
     if (form.textarea) {
-        const textarea = typeof form.textarea === "string"
-        ? {
-            label: form.textarea,
-            name: "additionalInfo",
-            rows: 3
-        }
-        : form.textarea;
-
         html += `
             <label>
-                ${textarea.label}
-                <textarea name="${textarea.name}" rows="${textarea.rows || 3}"></textarea>
+                ${i18next.t(form.textarea.labelKey)}
+                <textarea name="${form.textarea.name}" rows="${form.textarea.rows || 3}"></textarea>
             </label>
         `;
     }
@@ -418,8 +394,8 @@ function openForm(type) {
         let html = `
             <div class="modal-head">
                 <div>
-                    <h2>${form.title}</h2>
-                    <p class="intro">${form.intro}</p>
+                    <h2>${i18next.t(form.titleKey)}</h2>
+                    <p class="intro">${i18next.t(form.introKey)}</p>
                 </div>
 
                 <button type="button" class="close" aria-label="Close">x</button>
@@ -430,7 +406,7 @@ function openForm(type) {
 
         if (type === "registration") {
             html += `
-                <h3>Parent / Guardian</h3>
+                <h3>${i18next.t("registration.parentGuardian")}</h3>
                     <fieldset class="parent-fieldset">
             `;
         }
@@ -440,11 +416,11 @@ function openForm(type) {
         if (type === "registration") {
             html += `
                 </fieldset>
-                <h3>Children</h3>
+                <h3>${i18next.t("registration.children")}</h3>
                     <div class="children-container">
                     <div class="children-list"></div>
 
-                    <button type="button" class="btn secondary add-child">+ Add Another Child</button>
+                    <button type="button" class="btn secondary add-child">${i18next.t("registration.addChild")}</button>
                 </div>
             `;
         }
@@ -455,7 +431,7 @@ function openForm(type) {
                     ${form.checkboxes.map(item => `
                         <label class="checkbox-label">
                             <input type="checkbox" name="${item.name}" value="yes" ${item.required ? "required" : ""}>
-                            <span>${item.label}</span>
+                            <span>${i18next.t(item.labelKey)}</span>
                         </label>
                     `).join("")}
                 </div>
@@ -469,9 +445,9 @@ function openForm(type) {
 
                     <div class="serve-choices">
                         ${form.choices.map(choice => `
-                            <button type="button" class="choice" aria-pressed="false" data-interest="${choice.title}">
-                                <b>${choice.title}</b>
-                                <span class="choice-description">${choice.description}</span>
+                            <button type="button" class="choice" aria-pressed="false" data-interest="${choice.value}">
+                                <b>${i18next.t(choice.titleKey)}</b>
+                                <span class="choice-description">${i18next.t(choice.descriptionKey)}</span>
                             </button>`).join("")}
                     </div>
                 </fieldset>

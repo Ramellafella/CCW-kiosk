@@ -1,31 +1,31 @@
 const forms = {
     christianityExplored: {
-        title: "Christianity Explored",
-        intro: "There are different options for days and times. To express interest, please give us your details, and we'll be in touch.",
+        titleKey: "forms.christianityExplored.title",
+        introKey: "forms.christianityExplored.intro",
         fields: [
             {
-                label: "First name*",
+                labelKey: "fields.firstName",
                 name: "first",
                 type: "text",
                 required: true,
                 autocomplete: "given-name"
             },
             {
-                label: "Last name*",
+                labelKey: "fields.lastName",
                 name: "last",
                 type: "text",
                 required: true,
                 autocomplete: "family-name"
             },
             {
-                label: "Email*",
+                labelKey: "fields.email",
                 name: "email",
                 type: "email",
                 required: true,
                 autocomplete: "email"
             },
             {
-                label: "Mobile*",
+                labelKey: "fields.mobileRequired",
                 name: "mobile",
                 type: "tel",
                 required: true,
@@ -33,24 +33,42 @@ const forms = {
                 inputmode: "tel",
                 pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
                 maxlength: 25,
-                title: "Please enter a valid phone number"
+                titleKey: "validation.mobile"
             }
         ],
         textarea: {
-            label: "Is there anything you'd like us to know? (Optional)",
+            labelKey: "fields.notes",
             name: "notes",
             rows: 4
         }
     },
     connect: {
-        title: "Connect With Us",
-        intro: "Whether you're new to CCW or want to keep up with church news, we'd love to hear from you.", 
+        titleKey: "forms.connect.title",
+        introKey: "forms.connect.intro", 
         fields: [
-            ["First name*", "first", "text", true],
-            ["Last name*", "last", "text", true],
-            ["Email*", "email", "email", true],
             {
-                label: "Mobile",
+                labelKey: "fields.firstName",
+                name: "first",
+                type: "text",
+                required: true,
+                autocomplete: "given-name"
+            },
+            {
+                labelKey: "fields.lastName",
+                name: "last",
+                type: "text",
+                required: true,
+                autocomplete: "family-name"
+            },
+            {
+                labelKey: "fields.email",
+                name: "email",
+                type: "email",
+                required: true,
+                autocomplete: "email"
+            },
+            {
+                labelKey: "fields.mobileOptional",
                 name: "mobile",
                 type: "tel",
                 required: false,
@@ -58,34 +76,52 @@ const forms = {
                 inputmode: "tel",
                 pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
                 maxlength: 25,
-                title: "Please enter a valid phone number"
+                titleKey: "validation.mobile"
             }
         ], 
         checkboxes: [
             {
-                label: "I'm new to CCW",
+                labelKey: "checkboxes.newHere",
                 name: "newHere"
             },
             {
-                label: "I'd like to receive church news and updates",
+                labelKey: "checkboxes.updates",
                 name: "updates"
             },
             {
-                label: "I'd like to join a small group",
+                labelKey: "checkboxes.smallGroups",
                 name: "smallGroups"
             }
         ]
     },
 
     serve: {
-        title: "Serve",
-        intro: "Tell us what interests you. We'll then follow up with you about it.",
+        titleKey: "Serve",
+        introKey: "Tell us what interests you. We'll then follow up with you about it.",
         fields: [
-            ["First name*", "first", "text", true],
-            ["Last name*", "last", "text", true],
-            ["Email*", "email", "email", true],
             {
-                label: "Mobile",
+                labelKey: "fields.firstName",
+                name: "first",
+                type: "text",
+                required: true,
+                autocomplete: "given-name"
+            },
+            {
+                labelKey: "fields.lastName",
+                name: "last",
+                type: "text",
+                required: true,
+                autocomplete: "family-name"
+            },
+            {
+                labelKey: "fields.email",
+                name: "email",
+                type: "email",
+                required: true,
+                autocomplete: "email"
+            },
+            {
+                labelKey: "fields.mobileOptional",
                 name: "mobile",
                 type: "tel",
                 required: false,
@@ -93,54 +129,80 @@ const forms = {
                 inputmode: "tel",
                 pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
                 maxlength: 25,
-                title: "Please enter a valid phone number"
+                titleKey: "validation.mobile"
             }
         ],
         choices: [
             {
-                title: "Kids",
-                description: 'Help our children explore faith in a safe and fun environment.'
+                value: "Kids",
+                titleKey: "serve.kids.title",
+                descriptionKey: "serve.kids.description"
             },
             {
-                title: "Music",
-                description: 'Sing or play an instrument as part of our music team.'
+                value: "Music",
+                titleKey: "serve.music.title",
+                descriptionKey: "serve.music.description"
             },
             {
-                title: "Welcome",
-                description: 'Greet people and help visitors feel welcome.'
+                value: "Welcome",
+                titleKey: "serve.welcome.title",
+                descriptionKey: "serve.welcome.description"
             },
             {
-                title: "Hospitality",
-                description: 'Help prepare refreshments and create a warm space to connect with one another.'
+                value: "Hospitality",
+                titleKey: "serve.hospitality.title",
+                descriptionKey: "serve.hospitality.description"
             },
             {
-                title: "Audio",
-                description: 'Help manage sound, microphones, and instruments during a service.'
+                value: "Audio",
+                titleKey: "serve.audio.title",
+                descriptionKey: "serve.audio.description"
             },
             {
-                title: "Visual Media",
-                description: 'Help manage screens and slides during a service.'
+                value: "Visual Media",
+                titleKey: "serve.visualMedia.title",
+                descriptionKey: "serve.visualMedia.description"
             },
             {
-                title: "Cleaning",
-                description: 'Help clean the building during the week to help keep our building useable.'
+                value: "Cleaning",
+                titleKey: "serve.cleaning.title",
+                descriptionKey: "serve.cleaning.description"
             },
             {
-                title: "Something Else",
-                description: 'Have another idea? Tell us how you would love to help.'
+                value: "Something Else",
+                titleKey: "serve.somethingElse.title",
+                descriptionKey: "serve.somethingElse.description"
             }
         ]
     },
 
     registration: {
-        title: "Sunday Club Registration",
-        intro: "If your child is new, please complete this form so our Sunday Club teams can prepare to welcome your child.",
+        titleKey: "forms.registration.title",
+        introKey: "forms.registration.intro",
         fields: [
-            ["First name*", "guardianFirst", "text", true],
-            ["Last name*", "guardianLast", "text", true],
-            ["Email*", "guardianEmail", "email", true],
             {
-                label: "Mobile*",
+                labelKey: "fields.firstName",
+                name: "first",
+                type: "text",
+                required: true,
+                autocomplete: "given-name"
+            },
+            {
+                labelKey: "fields.lastName",
+                name: "last",
+                type: "text",
+                required: true,
+                autocomplete: "family-name"
+            },
+            {
+                labelKey: "fields.email",
+                name: "email",
+                type: "email",
+                required: true,
+                autocomplete: "email"
+            },
+            {
+                labelKey: "fields.mobileRequired",
                 name: "guardianMobile",
                 type: "tel",
                 required: true,
@@ -148,17 +210,17 @@ const forms = {
                 inputmode: "tel",
                 pattern: "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9\\s.-]+",
                 maxlength: 25,
-                title: "Please enter a valid phone number"
+                titleKey: "validation.mobile"
             },
         ], 
         checkboxes: [
             {
-                label: "I give my permission for my child(ren) to attend Sunday Club",
+                labelKey: "checkboxes.permAttendance",
                 name: "permAttendance",
                 required: true
             },
             {
-                label: "I give my permission for data about me and my child to be handled as outlined in CCW's Data Protection Notice.",
+                labelKey: "checkboxes.permData",
                 name: "permData",
                 required: true
             }

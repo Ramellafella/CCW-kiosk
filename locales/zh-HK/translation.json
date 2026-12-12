@@ -23,5 +23,99 @@
                 "description": "作一次性奉獻，或設定定期奉獻，安全又方便。"
             }
         }
+    },
+    "forms": {
+        "christianityExplored": {
+            "title": "探索基督教信仰",
+            "intro": "T我們有不同的日期和時間選擇。如果你有興趣，請留下聯絡資料，我們會與你聯絡。"
+        },
+        "connect": {
+            "title": "與我們聯繫",
+            "intro": "W無論你是初次來到 CCW，還是希望接收教會最新消息，我們都很樂意聽到你的分享。"
+        },
+        "serve": {
+            "title": "參與服事",
+            "intro": "請告訴我們你有興趣參與哪些服事，我們會再與你聯絡。"
+        },
+        "registration": {
+            "title": "主日兒童班登記",
+            "intro": "如果你的孩子是新參加的，請填寫此表格，讓主日兒童班團隊可以預備歡迎你的孩子。"
+        }
+    },
+    "registration": {
+        "parentGuardian": "家長／監護人",
+        "children": "子女資料",
+        "addChild": "+ 新增另一名子女"
+    },
+    "childForm": {
+        "child": "第 {{number}} 名子女",
+        "dateOfBirth": "出生日期*",
+        "schoolYear": "就讀年級*",
+        "selectSchoolYear": "請選擇年級",
+        "schoolYears": {
+            "notInSchool": "尚未入學",
+            "reception": "學前班（Reception）",
+            "year1": "小學一年級",
+            "year2": "小學二年級",
+            "year3": "小學三年級",
+            "year4": "小學四年級",
+            "year5": "小學五年級",
+            "year6Plus": "小學六年級或以上"
+        },
+        "additionalInfo": "過敏或相關醫療資料",
+        "permPhoto": "照片及影片拍攝許可*",
+        "photoDescription": "你是否允許拍攝你孩子的照片或影片？這些照片或影片可能會用於教會的宣傳用途。孩子的姓名將會保密。",
+        "photoYes": "是，我同意",
+        "photoNo": "否，我不同意",
+        "removeChild": "移除子女",
+        "maxChildren": "最多可登記十名子女"
+    },
+    "fields": {
+        "firstName": "名字*",
+        "lastName": "姓氏*",
+        "email": "電郵地址*",
+        "mobileRequired": "手提電話*",
+        "mobileOptional": "手提電話",
+        "notes": "有沒有其他事情想讓我們知道？（選填）"
+    },
+    "validation": {
+        "mobile": "請輸入有效的電話號碼"
+    },
+    "checkboxes": {
+        "newHere": "我是第一次來到 CCW",
+        "updates": "我希望接收教會新聞及最新消息",
+        "smallGroups": "我希望參加小組",
+        "permAttendance": "我同意我的孩子參加主日兒童班",
+        "permData": "我同意按照 CCW 的個人資料保障通知所述的方式處理我及孩子的個人資料。"
+    },
+    "serve": {
+        "kids": {
+            "title": "Kids",
+            "description": "Help our children explore faith in a safe and fun environment."
+        },
+        "music": {
+            "title": "Music",
+            "description": "Sing or play an instrument as part of our music team."
+        },
+        "welcome": {
+            "title": "Welcome",
+            "description": "Greet people and help visitors feel welcome."
+        },
+        "hospitality": {
+            "title": "Hospitality",
+            "description": "Help prepare refreshments and create a warm space to connect with one another."
+        },
+        "audio": {
+            "title": "Audio",
+            "description": "Help manage sound, microphones, and instruments during a service."
+        },
+        "visualMedia": {
+            "title": "Cleaning",
+            "description": "Help clean the building during the week to keep our building usable."
+        },
+        "somethingElse": {
+            "title": "Something Else",
+            "description": "Have another idea? Tell us how you would love to help."
+        }
     }
 }
