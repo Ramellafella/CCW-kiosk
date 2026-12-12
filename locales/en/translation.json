@@ -88,6 +88,15 @@
         "permAttendance": "I give my permission for my child(ren) to attend Sunday Club",
         "permData": "I give my permission for data about me and my child to be handled as outlined in CCW's Data Protection Notice"
     },
+    "idlePrompt": {
+        "question": "Would you like to continue?",
+        "stay": "Yes, I'm still here",
+        "exit": "Start over"
+    },
+    "buttons": {
+        "cancel": "Cancel",
+        "submit": "Submit"
+    },
     "serve": {
         "kids": {
             "title": "Kids",

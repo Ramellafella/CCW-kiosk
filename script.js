@@ -1,5 +1,10 @@
 let currentLanguage = "en";
 
+function setLanguageDirection(language) {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+}
+
 async function initializeI18n() {
     const languages = ["en", "zh-HK", "fa"];
     const resources = {};
@@ -21,6 +26,8 @@ async function initializeI18n() {
         fallbackLng: "en",
         resources
     });
+
+    setLanguageDirection(currentLanguage);
 
     updatePageTranslations();
     console.log("i18next initialised:", currentLanguage);
@@ -112,6 +119,8 @@ languageButtons.forEach(button => {
         currentLanguage = button.dataset.language;
 
         await i18next.changeLanguage(currentLanguage);
+
+        setLanguageDirection(currentLanguage);
 
         languageButtons.forEach(button => {
             button.classList.remove("active");
@@ -456,8 +465,8 @@ function openForm(type) {
 
         html += `
             <div class="actions">
-                <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
-                <button type="submit" class="btn primary">Submit</button>
+                <button type="button" class="btn secondary" onclick="closeModal()">${i18next.t("buttons.cancel")}</button>
+                <button type="submit" class="btn primary">${i18next.t("buttons.submit")}</button>
             </div>
         </form>
         `;
@@ -610,7 +619,7 @@ function showIdlePrompt() {
             text-align: center;
             box-shadow: 0 12px 40px rgba(0,0,0,0.25);
         ">
-            <h2 id="idle-prompt-title">Would you like to continue?</h2>
+            <h2 id="idle-prompt-title">${i18nextt("idlePrompt.question")}</h2>
             <div style="
                 display: flex;
                 gap: 12px;
@@ -627,7 +636,7 @@ function showIdlePrompt() {
                     color: #fff;
                     font-weight: 700
                 ">
-                    Yes, I'm still here
+                    ${i18next.t("idlePrompt.stay")}
                 </button>
                 
                 <button type="button" id="idle-exit" style="
@@ -637,7 +646,7 @@ function showIdlePrompt() {
                     background: #fff;
                     color: var(--ink);
                 ">
-                    Start over
+                    ${i18next.t("idlePrompt.exit")}
                 </button>
             </div>
         </div>

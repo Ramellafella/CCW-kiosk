@@ -88,6 +88,15 @@
         "permAttendance": "我同意我的孩子參加主日兒童班",
         "permData": "我同意按照 CCW 的個人資料保障通知所述的方式處理我及孩子的個人資料。"
     },
+    "idlePrompt": {
+        "question": "你想繼續嗎？",
+        "stay": "我仍然在使用",
+        "exit": "重新開始"
+    },
+    "buttons": {
+        "cancel": "取消",
+        "submit": "提交"
+    },
     "serve": {
         "kids": {
             "title": "Kids",
